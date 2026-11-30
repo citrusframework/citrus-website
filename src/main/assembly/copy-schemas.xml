@@ -8,8 +8,8 @@
   <includeBaseDirectory>false</includeBaseDirectory>
   <files>
     <file>
-      <source>${project.build.directory}/schemas/org/citrusframework/schema/citrus/citrus-testcase.json</source>
-      <outputDirectory>org/citrusframework/schema/citrus</outputDirectory>
+      <source>${project.build.directory}/schemas/org/citrusframework/schema/citrus/${citrus.version}/citrus-testcase.json</source>
+      <outputDirectory>org/citrusframework/schema/citrus/${citrus.version}</outputDirectory>
       <destName>citrus-testcase-${citrus.version}.json</destName>
     </file>
   </files>

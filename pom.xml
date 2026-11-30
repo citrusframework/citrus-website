@@ -465,7 +465,7 @@
               <outputDirectory>${project.build.directory}/site/_site/schema/json/testcase</outputDirectory>
               <resources>
                 <resource>
-                  <directory>${project.build.directory}/schemas/org/citrusframework/schema/citrus</directory>
+                  <directory>${project.build.directory}/schemas/org/citrusframework/schema/citrus/${citrus.version}</directory>
                   <includes>
                     <include>citrus-testcase*.json</include>
                   </includes>
