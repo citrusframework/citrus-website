@@ -304,11 +304,6 @@
           <version>1.9.5</version>
         </plugin>
 
-        <plugin>
-          <groupId>io.fabric8</groupId>
-          <artifactId>docker-maven-plugin</artifactId>
-          <version>0.40.3</version>
-        </plugin>
       </plugins>
     </pluginManagement>
 
@@ -337,61 +332,28 @@
       </plugin>
 
       <plugin>
-        <groupId>io.fabric8</groupId>
-        <artifactId>docker-maven-plugin</artifactId>
-        <configuration>
-          <watchInterval>500</watchInterval>
-          <logDate>default</logDate>
-          <verbose>true</verbose>
-          <images>
-            <image>
-              <alias>jekyll</alias>
-              <name>jekyll/jekyll:3.8.3</name>
-              <run>
-                <namingStrategy>alias</namingStrategy>
-                <ports>
-                  <port>4000:4000</port>
-                </ports>
-                <volumes>
-                  <bind>
-                    <volume>${project.build.directory}/site:/srv/jekyll</volume>
-                  </bind>
-                </volumes>
-                <cmd>jekyll serve</cmd>
-                <wait>
-                  <http>
-                    <url>http://localhost:4000</url>
-                    <method>GET</method>
-                    <status>200</status>
-                  </http>
-                  <time>60000</time>
-                  <shutdown>500</shutdown>
-                </wait>
-                <env>
-                  <POLLING>true</POLLING>
-                </env>
-                <log>
-                  <enabled>true</enabled>
-                  <color>green</color>
-                </log>
-              </run>
-            </image>
-          </images>
-        </configuration>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.5.0</version>
         <executions>
           <execution>
-            <id>start</id>
+            <id>jekyll-build</id>
             <phase>prepare-package</phase>
             <goals>
-              <goal>start</goal>
+              <goal>exec</goal>
             </goals>
-          </execution>
-          <execution>
-            <id>stop</id>
-            <phase>package</phase>
-            <goals>
-              <goal>stop</goal>
-            </goals>
+            <configuration>
+              <executable>docker</executable>
+              <arguments>
+                <argument>run</argument>
+                <argument>--rm</argument>
+                <argument>-v</argument>
+                <argument>${project.build.directory}/site:/srv/jekyll</argument>
+                <argument>jekyll/jekyll:3.8.3</argument>
+                <argument>jekyll</argument>
+                <argument>build</argument>
+              </arguments>
+            </configuration>
           </execution>
         </executions>
       </plugin>

@@ -16,7 +16,9 @@ Requires Docker to be running.
 mvn clean resources:resources package
 
 # Start a local preview server at http://localhost:4000 (foreground, Ctrl-C to stop)
-mvn docker:run
+# First build the site, then serve it:
+mvn clean resources:resources package
+docker run --rm -p 4000:4000 -v "$(pwd)/target/site:/srv/jekyll" jekyll/jekyll:3.8.3 jekyll serve
 
 # Release to GitHub Pages (commits and pushes to citrusframework.github.io)
 mvn clean resources:resources install -Prelease-github
@@ -31,8 +33,8 @@ There are no tests or linters — the build either succeeds or fails.
 
 1. **`generate-resources`**: `maven-assembly-plugin` unpacks XSD/JSON schemas from Citrus framework dependency JARs into `target/schemas/`.
 2. **`process-resources`**: `maven-resources-plugin` copies `src/main/site/` to `target/site/`, applying Maven property filtering (e.g., `${citrus.version}` is replaced with the current version from `pom.xml`).
-3. **`prepare-package`**: `docker-maven-plugin` starts a Jekyll container that reads `target/site/` and generates `target/site/_site/`.
-4. **`package`**: Schema files from step 1 are copied into `target/site/_site/schema/` subtrees. The Jekyll container is stopped.
+3. **`prepare-package`**: `exec-maven-plugin` runs `docker run ... jekyll build` which reads `target/site/` and generates `target/site/_site/`.
+4. **`package`**: Schema files from step 1 are copied into `target/site/_site/schema/` subtrees.
 
 The current Citrus version is set in `pom.xml` as `<citrus.version>`. Files that use `${citrus.version}` (e.g., `latest_version.txt`, posts, docs) get filtered during the resource copy phase. Use `\${...}` to escape and prevent filtering.
 

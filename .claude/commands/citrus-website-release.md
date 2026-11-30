@@ -6,7 +6,7 @@ This command runs the full release pipeline: Maven resource filtering, Jekyll si
 
 ## Prerequisites
 
-- Docker must be running (Jekyll builds inside a container)
+- Docker must be running (Jekyll builds inside a container via `exec-maven-plugin`)
 - You must have push access to `citrusframework/citrusframework.github.io`
 
 ## Steps
@@ -40,19 +40,15 @@ mvn clean resources:resources package -Prelease-github
 
 2. Run the local preview server:
 
-Start this in a new process because the Maven build waits for user termination.
+Start this in a new process because Jekyll serve blocks until terminated.
 
 ```
-mvn docker:run
+docker run --rm -p 4000:4000 -v "$(pwd)/target/site:/srv/jekyll" jekyll/jekyll:3.8.3 jekyll serve
 ```
 
 3. Open the browser to http://localhost:4000 for the user to inspect the site.
 
-4. After review, stop the preview server by terminating the `docker:run` process, then remove the leftover Jekyll container to avoid name conflicts with the release build:
-
-```
-docker rm -f jekyll
-```
+4. After review, stop the preview server (Ctrl-C or terminate the Docker container).
 
 5. Ask the user whether to proceed with publishing or abort.
 
@@ -66,7 +62,7 @@ mvn clean resources:resources install -Prelease-github
 
 This will:
 1. Copy and filter site sources into `target/site/`
-2. Build the Jekyll site via Docker into `target/site/_site/`
+2. Build the Jekyll site via Docker (`docker run ... jekyll build`) into `target/site/_site/`
 3. Copy schema files into the generated site
 4. Commit and push the result to `citrusframework/citrusframework.github.io` (master branch)
 
