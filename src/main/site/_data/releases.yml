@@ -1,3 +1,233 @@
+- version: 5.2.1
+  date: 2026-11-30
+  tag: v5.2.1
+  issues: https://github.com/citrusframework/citrus/issues/
+  stories: https://github.com/citrusframework/citrus/issues/
+  changes:
+    - title: Configurable default date format for date functions
+      id: 695
+      type: add
+      author: officialasishkumar
+    - title: Add preferred authentications setting to SSH and SCP clients
+      id: 1252
+      type: add
+      author: officialasishkumar
+    - title: Add Citrus Spring Boot test starter
+      id: 1943
+      type: add
+      author: asuruceanu
+    - title: Generate modern JUnit Jupiter test classes
+      id: 2004
+      type: add
+      author: asuruceanu
+    - title: Fail citrus init when target file already exists
+      id: 2043
+      type: add
+      author: christophd
+    - title: Add --clear option to citrus run, stop auto-removing work directory
+      id: 2044
+      type: add
+      author: christophd
+    - title: Add Docker action to YAML and XML tests
+      id: 2045
+      type: add
+      author: asuruceanu
+    - title: Add XSLT-based migration tool for Spring bean XML tests to XML DSL
+      id: 2047
+      type: add
+      author: officialasishkumar
+    - title: Add Kubernetes delete-pod and execute commands to YAML and XML tests
+      id: 2048
+      type: add
+      author: asuruceanu
+    - title: Choose mail message data format per endpoint
+      id: 2056
+      type: add
+      author: asuruceanu
+    - title: Add FTP, SFTP, RMI and Hamcrest support to YAML/XML DSL
+      id: 2058
+      type: add
+      author: asuruceanu
+    - title: Support Playwright ref locators, within scoping and AI ARIA snapshots
+      id: 2074
+      type: add
+      author: asuruceanu
+    - title: Support test variable resolution in endpoint initialization
+      id: 2077
+      type: add
+      author: christophd
+    - title: Support Playwright screencast options, WebAuthn signCount and shadow DOM page-source
+      id: 2079
+      type: add
+      author: asuruceanu
+    - title: Add Zookeeper actions to YAML and XML tests
+      type: add
+      author: asuruceanu
+    - title: Expose server port and URL as test variables for YAML DSL
+      id: 2115
+      type: add
+      author: christophd
+    - title: Improve error messages for operators and unknown variables
+      id: 2118
+      type: add
+      author: christophd
+    - title: Make YAML schema and catalogs findable for AI agents
+      id: 2119
+      type: add
+      author: christophd
+    - title: Add Spring XML to XML DSL migration tool to MCP server
+      id: 2121
+      type: add
+      author: christophd
+    - title: Restart Camel CLI commands only on transient failures
+      id: 1978
+      type: fix
+      author: asuruceanu
+    - title: Scope CAMEL_INFRA_SERVICE_PATTERN to run blocks and allow hyphenated YAML keys
+      id: 1994
+      type: fix
+      author: christophd
+    - title: Wait for Vert.x consumer registration before polling
+      id: 1997
+      type: fix
+      author: asuruceanu
+    - title: Make TestFlowReporter safe for concurrent tests
+      id: 1999
+      type: fix
+      author: asuruceanu
+    - title: Make JBangSupport.trust thread-safe
+      id: 2011
+      type: fix
+      author: asuruceanu
+    - title: Honor MongoDB startup timeout
+      id: 2014
+      type: fix
+      author: asuruceanu
+    - title: Add name-based fallback to ClassLoaderHelper for cross-classloader scenarios
+      id: 2016
+      type: fix
+      author: christophd
+    - title: Run remaining parameterized test invocations after failure
+      id: 2024
+      type: fix
+      author: asuruceanu
+    - title: Keep XML test case description element
+      id: 2029
+      type: fix
+      author: asuruceanu
+    - title: Allow configuration section with beans in generated JSON schema
+      id: 2031
+      type: fix
+      author: asuruceanu
+    - title: Report correct test class and package for YAML and XML tests
+      id: 2033
+      type: fix
+      author: asuruceanu
+    - title: Initialize test beans before endpoints
+      id: 2035
+      type: fix
+      author: asuruceanu
+    - title: Run all test sources given to @CitrusTestSource
+      id: 2037
+      type: fix
+      author: asuruceanu
+    - title: Fail on unbalanced parentheses in function calls
+      id: 2039
+      type: fix
+      author: asuruceanu
+    - title: Pass parameterized test arguments to file-based tests
+      id: 2041
+      type: fix
+      author: asuruceanu
+    - title: Keep first failure cause for multi test source runs
+      id: 2050
+      type: fix
+      author: asuruceanu
+    - title: Stop Kubernetes cluster type leaking into parallel tests
+      id: 2052
+      type: fix
+      author: asuruceanu
+    - title: Isolate tests that mutate global Playwright mask keywords
+      id: 2061
+      type: fix
+      author: asuruceanu
+    - title: Bind GraphQL IT servers to port 0 to avoid port conflicts
+      id: 2073
+      type: fix
+      author: asuruceanu
+    - title: Ensure waiting thread terminates before waitForCompletion returns
+      id: 2076
+      type: fix
+      author: asuruceanu
+    - title: Add opt-in binary payload conversion for plaintext validation
+      id: 2081
+      type: fix
+      author: asuruceanu
+    - title: Resolve package scan path from last path segment
+      id: 2086
+      type: fix
+      author: asuruceanu
+    - title: Inject ReferenceResolver into finally block action builders
+      id: 2087
+      type: fix
+      author: christophd
+    - title: Add validate/result support to delete-service XML/YAML DSL
+      id: 2094
+      type: fix
+      author: asuruceanu
+    - title: Preserve schema validation flag in XML DSL
+      id: 2095
+      type: fix
+      author: asuruceanu
+    - title: Isolate NegativeTests with server purge
+      id: 2096
+      type: fix
+      author: asuruceanu
+    - title: Validate unbalanced function calls missing closing parenthesis
+      id: 2100
+      type: fix
+      author: asuruceanu
+    - title: Reject multiple operations in a single http action
+      id: 2108
+      type: fix
+      author: christophd
+    - title: Add integration exit watcher test actions
+      id: 2111
+      type: fix
+      author: christophd
+    - title: Preserve original test failure when finally actions also fail
+      id: 2112
+      type: fix
+      author: christophd
+    - title: Migrate Citrus test suite from TestNG to JUnit Jupiter
+      id: 1873
+      type: update
+      author: asuruceanu
+    - title: Reduce JAR artifact sizes by removing catalog duplication
+      id: 1983
+      type: update
+      author: asuruceanu
+    - title: Align citrus-playwright with Playwright 1.65 semantics
+      id: 2022
+      type: update
+      author: asuruceanu
+    - title: Use HostConfig for Docker container configuration
+      id: 2102
+      type: update
+      author: asuruceanu
+    - title: Eliminate unchecked compiler warnings
+      id: 2104
+      type: update
+      author: asuruceanu
+    - title: Replace deprecated Cucumber and Kafka APIs
+      id: 2106
+      type: update
+      author: asuruceanu
+    - title: Migrate Spring bean XML integration tests to plain XML DSL
+      id: 2123
+      type: update
+      author: christophd
+
 - version: 5.2.0
   date: 2026-11-16
   tag: v5.2.0
