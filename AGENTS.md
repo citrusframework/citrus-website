@@ -34,7 +34,8 @@ There are no tests or linters — the build either succeeds or fails.
 1. **`generate-resources`**: `maven-assembly-plugin` unpacks XSD/JSON schemas from Citrus framework dependency JARs into `target/schemas/`.
 2. **`process-resources`**: `maven-resources-plugin` copies `src/main/site/` to `target/site/`, applying Maven property filtering (e.g., `${citrus.version}` is replaced with the current version from `pom.xml`).
 3. **`prepare-package`**: `exec-maven-plugin` runs `docker run ... jekyll build` which reads `target/site/` and generates `target/site/_site/`.
-4. **`package`**: Schema files from step 1 are copied into `target/site/_site/schema/` subtrees.
+4. **`package`**: `exec-maven-plugin` runs `npm ci` then `npx gulp generate-markdown` to convert all HTML pages to LLM-friendly Markdown (`.md` files next to each `.html`), generate `/llms.txt`, and convert sitemaps/feeds to toon format.
+5. **`package`**: Schema files from step 1 are copied into `target/site/_site/schema/` subtrees.
 
 The current Citrus version is set in `pom.xml` as `<citrus.version>`. Files that use `${citrus.version}` (e.g., `latest_version.txt`, posts, docs) get filtered during the resource copy phase. Use `\${...}` to escape and prevent filtering.
 

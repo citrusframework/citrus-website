@@ -1,0 +1,17 @@
+{
+  "name": "citrus-website",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "generate-markdown": "gulp generate-markdown"
+  },
+  "devDependencies": {
+    "glob": "^13.0.7",
+    "gulp": "^5.0.1",
+    "node-html-parser": "^7.0.1",
+    "turndown": "^7.2.2",
+    "turndown-plugin-gfm": "^1.0.2",
+    "xml2js": "^0.6.2"
+  }
+}

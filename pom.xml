@@ -355,6 +355,33 @@
               </arguments>
             </configuration>
           </execution>
+          <execution>
+            <id>npm-install</id>
+            <phase>package</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <executable>npm</executable>
+              <arguments>
+                <argument>install</argument>
+              </arguments>
+            </configuration>
+          </execution>
+          <execution>
+            <id>generate-markdown</id>
+            <phase>package</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <executable>npx</executable>
+              <arguments>
+                <argument>gulp</argument>
+                <argument>generate-markdown</argument>
+              </arguments>
+            </configuration>
+          </execution>
         </executions>
       </plugin>
 

@@ -41,9 +41,10 @@ mvn clean resources:resources package -Prelease-github
 2. Run the local preview server:
 
 Start this in a new process because Jekyll serve blocks until terminated.
+Use `--skip-initial-build` because the site was already built by Maven in step 1 — rebuilding would waste time and also wipe out the generated Markdown files and `llms.txt`.
 
 ```
-docker run --rm -p 4000:4000 -v "$(pwd)/target/site:/srv/jekyll" jekyll/jekyll:3.8.3 jekyll serve
+docker run --rm -p 4000:4000 -v "$(pwd)/target/site:/srv/jekyll" jekyll/jekyll:3.8.3 jekyll serve --skip-initial-build --no-watch
 ```
 
 3. Open the browser to http://localhost:4000 for the user to inspect the site.

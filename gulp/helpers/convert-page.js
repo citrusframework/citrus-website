@@ -1,0 +1,78 @@
+const { parse } = require('node-html-parser');
+
+/**
+ * Converts the main content of one rendered HTML page to Markdown.
+ *
+ * The Citrus Jekyll site wraps content in an <article> element. Doc pages have
+ * their content directly in <article>, blog/news posts wrap it in
+ * <div class="post-content">.
+ *
+ * Pages without an <article> (home page, section landing pages) are skipped.
+ */
+function convertPage(htmlContent, turndownService) {
+  const root = parse(htmlContent);
+
+  const article = root.querySelector('article');
+  if (!article) {
+    return { markdown: null };
+  }
+
+  trimBlogPost(article);
+
+  const elementsToRemove = article.querySelectorAll(
+    'nav, header, footer, .improve, .post-category, a.permalink'
+  );
+  elementsToRemove.forEach(el => el.remove());
+
+  let markdown = turndownService.turndown(article.innerHTML);
+
+  markdown = markdown.replace(/(https:\/\/citrusframework\.org\/[^)\s]*?)\.html/g, '$1.md');
+  markdown = markdown.replace(/\[([^\]]+)\]\(([^)]+?)\.html\)/g, '[$1]($2.md)');
+
+  return { markdown };
+}
+
+/**
+ * Folds blog post metadata (date, author, category) into one line under the title,
+ * and removes the chrome (category badges, permalink anchors).
+ */
+function trimBlogPost(article) {
+  const postContent = article.querySelector('.post-content');
+  if (!postContent) return;
+
+  const postDate = article.querySelector('.post-date');
+  const postAuthor = article.querySelector('.post-author');
+
+  const date = postDate ? postDate.text.trim() : '';
+  const author = postAuthor ? postAuthor.text.trim() : '';
+
+  const byline = [date, author].filter(Boolean).join(' — ');
+
+  article.querySelectorAll('.post-meta, .post-category, a.permalink').forEach(el => el.remove());
+
+  const title = article.querySelector('h2');
+  if (byline && title) {
+    title.insertAdjacentHTML('afterend', `<p>${byline}</p>`);
+  }
+}
+
+/**
+ * Points directory-style links at their Markdown mirror where one exists.
+ */
+function rewriteDirectoryLinks(markdown, pagePath, hasMirror) {
+  const site = 'https://citrusframework.org';
+  return markdown.replace(/\]\(([^)\s]*\/)(#[^)\s]*)?\)/g, (match, target, fragment = '') => {
+    let resolved;
+    try {
+      resolved = new URL(target, site + pagePath);
+    } catch {
+      return match;
+    }
+    if (resolved.origin !== site || !hasMirror(`${resolved.pathname}index.md`)) {
+      return match;
+    }
+    return `](${target}index.md${fragment})`;
+  });
+}
+
+module.exports = { convertPage, rewriteDirectoryLinks };
