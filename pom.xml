@@ -466,6 +466,44 @@
             </goals>
           </execution>
           <execution>
+            <id>copy-citrus-catalog-schemas</id>
+            <phase>package</phase>
+            <configuration>
+              <outputDirectory>${project.build.directory}/site/_site/schema/catalog/${citrus.version}</outputDirectory>
+              <resources>
+                <resource>
+                  <directory>${project.build.directory}/schemas/org/citrusframework/schema/citrus/${citrus.version}</directory>
+                  <excludes>
+                    <exclude>citrus-testcase*.json</exclude>
+                    <exclude>citrus-testcase*.xsd</exclude>
+                  </excludes>
+                </resource>
+              </resources>
+            </configuration>
+            <goals>
+              <goal>copy-resources</goal>
+            </goals>
+          </execution>
+          <execution>
+            <id>copy-citrus-catalog-schemas-latest</id>
+            <phase>package</phase>
+            <configuration>
+              <outputDirectory>${project.build.directory}/site/_site/schema/catalog/latest</outputDirectory>
+              <resources>
+                <resource>
+                  <directory>${project.build.directory}/schemas/org/citrusframework/schema/citrus/${citrus.version}</directory>
+                  <excludes>
+                    <exclude>citrus-testcase*.json</exclude>
+                    <exclude>citrus-testcase*.xsd</exclude>
+                  </excludes>
+                </resource>
+              </resources>
+            </configuration>
+            <goals>
+              <goal>copy-resources</goal>
+            </goals>
+          </execution>
+          <execution>
             <id>copy-citrus-spring-integration-config-schemas</id>
             <phase>package</phase>
             <configuration>
