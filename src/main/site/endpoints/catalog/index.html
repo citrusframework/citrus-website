@@ -1,0 +1,66 @@
+---
+layout: default
+title: Endpoint Catalog
+permalink: /endpoints/catalog/
+---
+
+<section class="standalone">
+  <div class="grid">
+    <div class="unit whole">
+      <article>
+        <h1>Endpoint Catalog</h1>
+
+        <p>Complete catalog of all Citrus endpoint components.
+           Each endpoint can act as a client or server to connect with different messaging transports and services.
+           {% if site.data.endpoints_catalog %}
+           <strong>Version {{ site.data.endpoints_catalog.version }}</strong>
+           {% endif %}
+        </p>
+
+        <div class="catalog-search">
+          <input type="text" id="catalog-filter" placeholder="Search endpoints..." class="catalog-search-input" />
+        </div>
+
+        <p id="catalog-no-results" style="display: none;"><em>No endpoints match your search.</em></p>
+
+        {% if site.data.endpoints_catalog %}
+        {% for group in site.data.endpoints_catalog.groups %}
+        {% if group.endpoints.size > 0 %}
+        <div class="catalog-group" data-group="{{ group.name }}" id="{{ group.name }}">
+          <h2 class="catalog-group-title">
+            {% if group.icon.img %}
+            <img src="{{ group.icon.img }}" alt=""/>
+            {% elsif group.icon.fa %}
+            <i class="fa fa-{{ group.icon.fa }}"></i>
+            {% endif %}
+            &nbsp;{{ group.title }}
+          </h2>
+
+          <div class="grid catalog-grid">
+            {% for endpoint in group.endpoints %}
+            <div class="unit one-third catalog-card" data-name="{{ endpoint.name }}" data-title="{{ endpoint.title }}" data-description="{{ endpoint.description }}">
+              <a href="/endpoints/catalog/{{ endpoint.name }}/" class="catalog-card-link">
+                <h3>{{ endpoint.title }}</h3>
+                <p>{{ endpoint.description }}</p>
+                <div class="catalog-card-meta">
+                  <span class="endpoint-badge endpoint-badge-module">{{ endpoint.module }}</span>
+                  {% if endpoint.propertyCount > 0 %}
+                  <span class="endpoint-badge endpoint-badge-props">{{ endpoint.propertyCount }} properties</span>
+                  {% endif %}
+                </div>
+              </a>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+        {% endif %}
+      </article>
+    </div>
+
+    <div class="clear"></div>
+  </div>
+</section>
+
+<script src="/js/catalog-filter.js"></script>

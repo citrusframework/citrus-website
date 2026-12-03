@@ -337,6 +337,33 @@
         <version>3.5.0</version>
         <executions>
           <execution>
+            <id>npm-install-catalog</id>
+            <phase>prepare-package</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <executable>npm</executable>
+              <arguments>
+                <argument>install</argument>
+              </arguments>
+            </configuration>
+          </execution>
+          <execution>
+            <id>generate-endpoint-catalog</id>
+            <phase>prepare-package</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <executable>npx</executable>
+              <arguments>
+                <argument>gulp</argument>
+                <argument>generate-endpoint-catalog</argument>
+              </arguments>
+            </configuration>
+          </execution>
+          <execution>
             <id>jekyll-build</id>
             <phase>prepare-package</phase>
             <goals>
@@ -352,19 +379,6 @@
                 <argument>jekyll/jekyll:3.8.3</argument>
                 <argument>jekyll</argument>
                 <argument>build</argument>
-              </arguments>
-            </configuration>
-          </execution>
-          <execution>
-            <id>npm-install</id>
-            <phase>package</phase>
-            <goals>
-              <goal>exec</goal>
-            </goals>
-            <configuration>
-              <executable>npm</executable>
-              <arguments>
-                <argument>install</argument>
               </arguments>
             </configuration>
           </execution>

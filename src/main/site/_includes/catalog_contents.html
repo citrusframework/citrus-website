@@ -1,0 +1,25 @@
+<div class="unit one-fifth hide-on-mobiles">
+  <aside>
+    <h4>Catalog</h4>
+    <ul>
+      <li class="{% if page.title == 'Endpoint Catalog' %}current{% endif %}">
+        <a href="/endpoints/catalog/">Overview</a>
+      </li>
+    </ul>
+
+    {% if site.data.endpoints_catalog %}
+    {% for group in site.data.endpoints_catalog.groups %}
+    {% if group.endpoints.size > 0 %}
+    <h4>{{ group.title }}</h4>
+    <ul style="margin-top: 5px;">
+      {% for endpoint in group.endpoints %}
+      <li class="{% if page.endpoint_name == endpoint.name %}current{% endif %}">
+        <a href="/endpoints/catalog/{{ endpoint.name }}/">{{ endpoint.title }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% endfor %}
+    {% endif %}
+  </aside>
+</div>

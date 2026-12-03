@@ -1,0 +1,83 @@
+---
+layout: default
+---
+
+<section class="docs">
+  <div class="grid">
+
+    {% include catalog_contents_mobile.html %}
+
+    <div class="unit four-fifths">
+      <article>
+        <div class="improve right hide-on-mobiles">
+          <a href="/endpoints/catalog/">&larr; Back to Catalog</a>
+        </div>
+
+        <h1>
+          {% if page.endpoint_icon_img %}
+          <img src="{{ page.endpoint_icon_img }}" alt="" class="endpoint-title-icon"/>
+          {% elsif page.endpoint_icon_fa %}
+          <i class="fa fa-{{ page.endpoint_icon_fa }}"></i>
+          {% endif %}
+          {{ page.title }}
+        </h1>
+
+        <p class="endpoint-description">{{ page.endpoint_description }}</p>
+
+        <div class="endpoint-meta">
+          <span class="endpoint-badge endpoint-badge-module">{{ page.endpoint_module }}</span>
+          <span class="endpoint-badge endpoint-badge-group">{{ page.endpoint_group_title }}</span>
+          <span class="endpoint-badge endpoint-badge-version">{{ page.endpoint_version }}</span>
+        </div>
+
+        <hr>
+
+        {% if page.endpoint_properties %}
+        <h2>Configuration Properties</h2>
+
+        {% assign grouped = page.endpoint_properties | group_by: "group" %}
+        {% for group in grouped %}
+        {% assign group_label = group.name %}
+        {% if group.name == "errorHandling" %}{% assign group_label = "Error Handling" %}
+        {% elsif group.name == "common" %}{% assign group_label = "Common" %}
+        {% elsif group.name == "security" %}{% assign group_label = "Security" %}
+        {% elsif group.name == "advanced" %}{% assign group_label = "Advanced" %}
+        {% elsif group.name == "intercept" %}{% assign group_label = "Interceptors" %}
+        {% else %}{% assign group_label = group.name | capitalize %}
+        {% endif %}
+        <h3>{{ group_label }}</h3>
+
+        <table class="endpoint-properties">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Type</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for prop in group.items %}
+            <tr>
+              <td><code>{{ prop.name }}</code></td>
+              <td><code>{{ prop.type }}</code></td>
+              <td>{{ prop.description }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        {% endfor %}
+
+        {% else %}
+        <p><em>This endpoint does not define any configuration properties.</em></p>
+        {% endif %}
+
+        {{ content }}
+      </article>
+    </div>
+
+    {% include catalog_contents.html %}
+
+    <div class="clear"></div>
+
+  </div>
+</section>

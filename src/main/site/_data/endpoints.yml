@@ -1,0 +1,252 @@
+# Extra endpoint catalog metadata.
+# Icons, sample links, featured flags, and sort order are website-specific.
+# Group descriptions supplement auto-generated data from the schema catalog.
+# Once Citrus 5.3.0 ships with testEndpointGroup entries, descriptions
+# here serve as overrides for the auto-generated titles/descriptions.
+
+groups:
+  http:
+    title: HTTP
+    description: "Act as a client or server sending/receiving Http request/response messages."
+    icon:
+      fa: globe
+    featured: true
+    sort_order: 1
+    samples:
+      - label: Http examples
+        url: /samples/overview/http/
+  kafka:
+    title: Kafka
+    description: "Connect with the Apache Kafka broker to publish and consume messages via topics."
+    icon:
+      img: /img/icons/kafka.png
+    featured: true
+    sort_order: 2
+    samples:
+      - label: Kafka example
+        url: /samples/kafka/
+  jms:
+    title: JMS
+    description: "Connect with the JMS message broker (e.g. ActiveMQ) to produce and consume messages on queues and topics."
+    icon:
+      img: /img/icons/activemq.png
+    featured: true
+    sort_order: 3
+    samples:
+      - label: JMS example
+        url: /samples/jms/
+  camel:
+    title: Apache Camel
+    description: "Manage Apache Camel routes and use one of the 300+ components to exchange and transform data."
+    icon:
+      img: /img/icons/camel.png
+    featured: true
+    sort_order: 4
+    samples:
+      - label: Apache Camel example
+        url: /samples/apache-camel/
+  mail:
+    title: Mail
+    description: "Provides an SMTP mail server to verify incoming mails."
+    icon:
+      fa: mail
+    featured: true
+    sort_order: 5
+    samples:
+      - label: Mail example
+        url: /samples/mail/
+  ftp:
+    title: FTP
+    description: "Upload and download files to/from an FTP server."
+    icon:
+      fa: ftp
+    featured: true
+    sort_order: 6
+    samples:
+      - label: FTP examples
+        url: /samples/overview/ftp/
+  openapi:
+    title: OpenAPI
+    description: "Generate message content from OpenAPI specifications with a contract driven testing approach."
+    icon:
+      img: /img/icons/openapi.png
+    featured: true
+    sort_order: 7
+    samples:
+      - label: OpenAPI example
+        url: /samples/openapi/
+  testcontainers:
+    title: Testcontainers
+    description: "Start Testcontainers container instances as part of the test."
+    icon:
+      img: /img/icons/testcontainers.png
+    featured: true
+    sort_order: 8
+  vertx:
+    title: Vert.x
+    description: "Interact with the Vert.x event bus as part of a test."
+    icon:
+      img: /img/icons/vertx.png
+    featured: true
+    sort_order: 9
+  soap:
+    title: SOAP
+    description: "Act as a client or server to send/receive SOAP WebService request/response messages."
+    icon:
+      fa: soap
+    featured: true
+    sort_order: 10
+    samples:
+      - label: SOAP WS examples
+        url: /samples/overview/soap/
+  channel:
+    title: Spring Integration
+    description: "Interact with Spring Integration to process and transform messages."
+    icon:
+      img: /img/icons/spring.png
+    featured: true
+    sort_order: 11
+  docker:
+    title: Docker
+    description: "Build Docker images and start/stop Docker containers as part of the test."
+    icon:
+      img: /img/icons/docker.png
+    featured: true
+    sort_order: 12
+    samples:
+      - label: Docker example
+        url: /samples/docker/
+  kubernetes:
+    title: Kubernetes
+    description: "Interact with the Kubernetes API and manage resources on the cluster."
+    icon:
+      img: /img/icons/kubernetes.png
+    featured: true
+    sort_order: 13
+    samples:
+      - label: Kubernetes example
+        url: /samples/kubernetes/
+  knative:
+    title: Knative
+    description: "Produce and consume events on the Knative broker."
+    icon:
+      img: /img/icons/knative.png
+    featured: true
+    sort_order: 14
+  selenium:
+    title: Selenium
+    description: "Interact with a browser simulating user UI interaction with Selenium."
+    icon:
+      img: /img/icons/selenium.png
+    featured: true
+    sort_order: 15
+    samples:
+      - label: Selenium example
+        url: /samples/selenium/
+  jbang:
+    title: JBang
+    description: "Call any JBang script as part of the test and verify its process output and exit code."
+    icon:
+      img: /img/icons/jbang.png
+    featured: true
+    sort_order: 16
+  sql:
+    title: SQL
+    description: "Connect with a relational database and verify SQL result sets."
+    icon:
+      fa: database
+    featured: true
+    sort_order: 17
+    samples:
+      - label: SQL example
+        url: /samples/sql/
+  ssh:
+    title: SSH
+    description: "Connect with a secure shell server using SSH protocol commands."
+    icon:
+      img: /img/icons/ssh.png
+    featured: true
+    sort_order: 18
+  sftp:
+    title: SFTP
+    description: "Upload and download files to/from a secured FTP server."
+    icon:
+      fa: ftp
+    featured: true
+    sort_order: 19
+
+  # Catalog-only groups (not featured on the endpoints overview page)
+  context:
+    title: Context
+    description: "Endpoints interacting with the Citrus internal test context."
+    icon:
+      fa: database
+  direct:
+    title: Direct
+    description: "Exchanges messages through an internal in-memory queue."
+    icon:
+      fa: arrow-right
+  graphql:
+    title: GraphQL
+    description: "Endpoints as a client or server sending/receiving GraphQL messages."
+    icon:
+      fa: code
+  grpc:
+    title: gRPC
+    description: "Invokes gRPC service methods and receives responses as a client or server."
+    icon:
+      fa: exchange
+  jmx:
+    title: JMX
+    description: "JMX client or server endpoints."
+    icon:
+      fa: tachometer
+  k8s:
+    title: Kubernetes (K8s)
+    description: "Interact with the Kubernetes API and manage resources on the cluster."
+    icon:
+      img: /img/icons/kubernetes.png
+  playwright:
+    title: Playwright
+    description: "Controls a Playwright browser endpoint for UI automation actions."
+    icon:
+      fa: desktop
+  rmi:
+    title: RMI
+    description: "Invokes remote service interfaces via remote method invocation as a client or server."
+    icon:
+      fa: cogs
+  scp:
+    title: SCP
+    description: "Upload and download files to/from an FTP server using secure copy."
+    icon:
+      fa: ftp
+  websocket:
+    title: WebSocket
+    description: "Act as a client or server sending/receiving WebSocket messages."
+    icon:
+      fa: plug
+
+# Extra endpoints not generated from the schema catalog.
+# These appear in the endpoint catalog alongside auto-generated entries.
+endpoints:
+  - name: openapi-client
+    title: OpenAPI Client
+    group: openapi
+    module: citrus-openapi
+    description: "Generates client request/response messages from OpenAPI specifications."
+  - name: openapi-server
+    title: OpenAPI Server
+    group: openapi
+    module: citrus-openapi
+    description: "Validates incoming requests and generates server responses based on OpenAPI specifications."
+  - name: testcontainers
+    title: Testcontainers
+    group: testcontainers
+    module: citrus-testcontainers
+    description: "Manages Testcontainers container instances as part of the test lifecycle."
+  - name: jbang
+    title: JBang
+    group: jbang
+    module: citrus-jbang
+    description: "Runs JBang scripts and verifies process output and exit code."
