@@ -7,7 +7,7 @@
     "generate-markdown": "gulp generate-markdown"
   },
   "devDependencies": {
-    "glob": "^13.0.7",
+    "glob": "^15.0.2",
     "gulp": "^5.0.1",
     "js-yaml": "^5.5.0",
     "node-html-parser": "^7.0.1",
