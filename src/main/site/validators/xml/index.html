@@ -1,0 +1,118 @@
+---
+layout: page
+title: XML Validation
+permalink: /validators/xml/
+---
+
+<section class="intro">
+    <div class="post-content">
+        <p>Validate XML messages by comparing DOM trees, verifying individual elements with XPath expressions,
+            or enforcing structure with XSD schema validation.
+            Use <code>@ignore@</code> placeholders to skip dynamic values during comparison.
+            Module: <code>citrus-validation-xml</code>.</p>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Maven dependency</h2>
+
+            <div class="listingblock">
+                <div class="title">pom.xml</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml"><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.citrusframework<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>citrus-validation-xml<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>${citrus.version}<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">scope</span>&gt;</span>test<span class="hljs-tag">&lt;/<span class="hljs-name">scope</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>XML body validation</h2>
+
+            <p>Provide the expected XML payload in the receive action. Citrus compares the full DOM tree,
+                ignoring attribute order and insignificant whitespace.</p>
+
+            <div class="listingblock">
+                <div class="title">xml-body-validation.citrus.it.yaml</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml"><span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">receive:</span>
+      <span class="hljs-attr">endpoint:</span> <span class="hljs-string">todoClient</span>
+      <span class="hljs-attr">message:</span>
+        <span class="hljs-attr">body:</span>
+          <span class="hljs-attr">data:</span> <span class="hljs-string">'&lt;todo xmlns="http://citrusframework.org/samples/todolist"&gt;&lt;id&gt;${todoId}&lt;/id&gt;&lt;title&gt;${todoName}&lt;/title&gt;&lt;description&gt;${todoDescription}&lt;/description&gt;&lt;done&gt;false&lt;/done&gt;&lt;/todo&gt;'</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>XPath validation</h2>
+
+            <p>Validate individual elements without comparing the full tree.
+                Register namespace prefixes so XPath expressions can reach namespaced elements.</p>
+
+            <div class="listingblock">
+                <div class="title">xpath-validation.citrus.it.yaml</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml"><span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">receive:</span>
+      <span class="hljs-attr">endpoint:</span> <span class="hljs-string">todoClient</span>
+      <span class="hljs-attr">message:</span>
+        <span class="hljs-attr">type:</span> <span class="hljs-string">XML</span>
+      <span class="hljs-attr">validate:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">xpath:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">expression:</span> <span class="hljs-string">/t:todo/t:id</span>
+              <span class="hljs-attr">value:</span> <span class="hljs-string">${todoId}</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">expression:</span> <span class="hljs-string">/t:todo/t:title</span>
+              <span class="hljs-attr">value:</span> <span class="hljs-string">${todoName}</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">expression:</span> <span class="hljs-string">/t:todo/t:done</span>
+              <span class="hljs-attr">value:</span> <span class="hljs-string">"false"</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>File resource validation</h2>
+
+            <p>Keep expected payloads in external files for readability and reuse.</p>
+
+            <div class="listingblock">
+                <div class="title">file-resource-validation.citrus.it.yaml</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml"><span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">receive:</span>
+      <span class="hljs-attr">endpoint:</span> <span class="hljs-string">todoClient</span>
+      <span class="hljs-attr">message:</span>
+        <span class="hljs-attr">body:</span>
+          <span class="hljs-attr">resource:</span>
+            <span class="hljs-attr">file:</span> <span class="hljs-string">"classpath:templates/todo.xml"</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Further reading</h2>
+
+            <ul>
+                <li><a href="/samples/overview/xml/">XML validation samples</a></li>
+                <li><a href="/citrus/reference/html/">Reference documentation</a></li>
+                <li><a href="/validators/">All validators</a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<div class="post-content">
+    <p>Are you missing something? Please reach out and get involved!</p>
+</div>

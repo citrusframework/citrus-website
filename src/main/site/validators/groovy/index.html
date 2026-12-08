@@ -1,0 +1,101 @@
+---
+layout: page
+title: Groovy Validation
+permalink: /validators/groovy/
+---
+
+<section class="intro">
+    <div class="post-content">
+        <p>Validate message content with Groovy scripts. The validator provides context-aware variables depending
+            on the message type: <code>root</code> with GPath for XML, <code>json</code> from JsonSlurper for JSON,
+            and <code>payload</code> plus <code>headers</code> for plain text.
+            Module: <code>citrus-validation-groovy</code>.</p>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Maven dependency</h2>
+
+            <div class="listingblock">
+                <div class="title">pom.xml</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml"><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.citrusframework<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>citrus-validation-groovy<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>${citrus.version}<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">scope</span>&gt;</span>test<span class="hljs-tag">&lt;/<span class="hljs-name">scope</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Plain text validation</h2>
+
+            <p>The script receives the raw <code>payload</code> string and the <code>headers</code> map.</p>
+
+            <div class="listingblock">
+                <div class="title">Groovy script</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-groovy hljs" data-lang="groovy">assert headers.operation == <span class="hljs-string">'unitTesting'</span>
+assert payload == <span class="hljs-string">'This is plain text!'</span>
+assert payload.contains(<span class="hljs-string">'!'</span>)</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>XML validation with GPath</h2>
+
+            <p>For XML messages the script receives <code>root</code>, a parsed GPath node.
+                Navigate the tree with Groovy's concise property syntax.</p>
+
+            <div class="listingblock">
+                <div class="title">Groovy script</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-groovy hljs" data-lang="groovy">assert root.children().size() == <span class="hljs-number">3</span>
+assert root.CorrelationId.text() == <span class="hljs-string">'Kx1R123456789'</span>
+assert root.BookingId.text() == <span class="hljs-string">'Bx1G987654321'</span>
+assert root.Text.text() == <span class="hljs-string">'Hello TestFramework'</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>JSON validation with JsonSlurper</h2>
+
+            <p>For JSON messages the script receives <code>json</code>, the parsed object from Groovy's JsonSlurper.</p>
+
+            <div class="listingblock">
+                <div class="title">Groovy script</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-groovy hljs" data-lang="groovy">assert json.person.name == <span class="hljs-string">'Christoph'</span>
+assert json.person.age == <span class="hljs-number">31</span>
+assert json.person.pets.size() == <span class="hljs-number">2</span>
+assert json.person.pets[<span class="hljs-number">0</span>] == <span class="hljs-string">'dog'</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Further reading</h2>
+
+            <ul>
+                <li><a href="/citrus/reference/html/">Reference documentation</a></li>
+                <li><a href="/validators/">All validators</a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<div class="post-content">
+    <p>Are you missing something? Please reach out and get involved!</p>
+</div>

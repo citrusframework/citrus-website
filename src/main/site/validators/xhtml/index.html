@@ -1,0 +1,100 @@
+---
+layout: page
+title: XHTML Validation
+permalink: /validators/xhtml/
+---
+
+<section class="intro">
+    <div class="post-content">
+        <p>Validate HTML pages by converting them to XHTML and applying XML validation.
+            Supports XPath expressions with the <code>xh:</code> namespace prefix for XHTML elements
+            and <code>@ignore@</code> placeholders for dynamic content.
+            Part of <code>citrus-validation-xml</code>.</p>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Maven dependency</h2>
+
+            <p>XHTML validation is part of the XML validation module.</p>
+
+            <div class="listingblock">
+                <div class="title">pom.xml</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml"><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.citrusframework<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>citrus-validation-xml<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>${citrus.version}<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">scope</span>&gt;</span>test<span class="hljs-tag">&lt;/<span class="hljs-name">scope</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>XHTML with XPath validation</h2>
+
+            <p>Use XPath expressions with the <code>xh:</code> namespace prefix to validate
+                specific elements on the HTML page.</p>
+
+            <div class="listingblock">
+                <div class="title">xhtml-xpath.citrus.it.yaml</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml"><span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">receive:</span>
+      <span class="hljs-attr">endpoint:</span> <span class="hljs-string">todoClient</span>
+      <span class="hljs-attr">message:</span>
+        <span class="hljs-attr">type:</span> <span class="hljs-string">XHTML</span>
+      <span class="hljs-attr">validate:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">xpath:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">expression:</span> <span class="hljs-string">"(//xh:li[@class='list-group-item']/xh:span)[last()]"</span>
+              <span class="hljs-attr">value:</span> <span class="hljs-string">${todoName}</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>XHTML DOM tree with ignore</h2>
+
+            <p>Compare the full HTML document as XHTML. Use <code>@ignore@</code> to skip sections
+                that change between requests (e.g. head scripts, dynamic body content).</p>
+
+            <div class="listingblock">
+                <div class="title">xhtml-ignore.citrus.it.yaml</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml"><span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">receive:</span>
+      <span class="hljs-attr">endpoint:</span> <span class="hljs-string">todoClient</span>
+      <span class="hljs-attr">message:</span>
+        <span class="hljs-attr">type:</span> <span class="hljs-string">XHTML</span>
+        <span class="hljs-attr">body:</span>
+          <span class="hljs-attr">data:</span> <span class="hljs-string">'&lt;!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "org/w3/xhtml/xhtml1-transitional.dtd"&gt;&lt;html xmlns="http://www.w3.org/1999/xhtml"&gt;&lt;head&gt;@ignore@&lt;/head&gt;&lt;body&gt;@ignore@&lt;/body&gt;&lt;/html&gt;'</span>
+      <span class="hljs-attr">validate:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">xpath:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">expression:</span> <span class="hljs-string">//xh:h1</span>
+              <span class="hljs-attr">value:</span> <span class="hljs-string">TODO list</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Further reading</h2>
+
+            <ul>
+                <li><a href="/samples/xhtml/">XHTML validation sample</a></li>
+                <li><a href="/citrus/reference/html/">Reference documentation</a></li>
+                <li><a href="/validators/">All validators</a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<div class="post-content">
+    <p>Are you missing something? Please reach out and get involved!</p>
+</div>

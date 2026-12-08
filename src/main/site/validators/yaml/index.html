@@ -1,0 +1,96 @@
+---
+layout: page
+title: YAML Validation
+permalink: /validators/yaml/
+---
+
+<section class="intro">
+    <div class="post-content">
+        <p>Validate YAML message content by comparing YAML documents. Supports exact property matching
+            (order-independent), arrays, multiple YAML documents separated by <code>---</code>,
+            and <code>@ignore@</code> expressions.
+            Module: <code>citrus-validation-yaml</code>.</p>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Maven dependency</h2>
+
+            <div class="listingblock">
+                <div class="title">pom.xml</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml"><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.citrusframework<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>citrus-validation-yaml<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>${citrus.version}<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">scope</span>&gt;</span>test<span class="hljs-tag">&lt;/<span class="hljs-name">scope</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>YAML body validation</h2>
+
+            <p>Provide the expected YAML content in the receive action. Properties are compared
+                regardless of order.</p>
+
+            <div class="listingblock">
+                <div class="title">yaml-validation.citrus.it.yaml</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml"><span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">receive:</span>
+      <span class="hljs-attr">endpoint:</span> <span class="hljs-string">myEndpoint</span>
+      <span class="hljs-attr">message:</span>
+        <span class="hljs-attr">type:</span> <span class="hljs-string">YAML</span>
+        <span class="hljs-attr">body:</span>
+          <span class="hljs-attr">data:</span> <span class="hljs-string">|
+            text: "Hello World!"
+            index: 5
+            id: "x123456789x"</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Ignore expressions</h2>
+
+            <p>Use <code>@ignore@</code> to skip values that change between test runs.</p>
+
+            <div class="listingblock">
+                <div class="title">yaml-ignore.citrus.it.yaml</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml"><span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">receive:</span>
+      <span class="hljs-attr">endpoint:</span> <span class="hljs-string">myEndpoint</span>
+      <span class="hljs-attr">message:</span>
+        <span class="hljs-attr">type:</span> <span class="hljs-string">YAML</span>
+        <span class="hljs-attr">body:</span>
+          <span class="hljs-attr">data:</span> <span class="hljs-string">|
+            text: "Hello World!"
+            index: "@ignore@"
+            id: "@ignore@"</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Further reading</h2>
+
+            <ul>
+                <li><a href="/citrus/reference/html/">Reference documentation</a></li>
+                <li><a href="/validators/">All validators</a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<div class="post-content">
+    <p>Are you missing something? Please reach out and get involved!</p>
+</div>

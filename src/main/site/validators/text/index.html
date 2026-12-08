@@ -1,0 +1,89 @@
+---
+layout: page
+title: Text Validation
+permalink: /validators/text/
+---
+
+<section class="intro">
+    <div class="post-content">
+        <p>Validate plain text message content with exact string comparison.
+            Use <code>@ignore@</code> expressions to skip dynamic parts such as timestamps or generated IDs.
+            Module: <code>citrus-validation-text</code>.</p>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Maven dependency</h2>
+
+            <div class="listingblock">
+                <div class="title">pom.xml</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml"><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.citrusframework<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>citrus-validation-text<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>${citrus.version}<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">scope</span>&gt;</span>test<span class="hljs-tag">&lt;/<span class="hljs-name">scope</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Exact text validation</h2>
+
+            <p>The validator compares the full message payload as plain text.</p>
+
+            <div class="listingblock">
+                <div class="title">text-validation.citrus.it.yaml</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml"><span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">receive:</span>
+      <span class="hljs-attr">endpoint:</span> <span class="hljs-string">myEndpoint</span>
+      <span class="hljs-attr">message:</span>
+        <span class="hljs-attr">type:</span> <span class="hljs-string">PLAINTEXT</span>
+        <span class="hljs-attr">body:</span>
+          <span class="hljs-attr">data:</span> <span class="hljs-string">"Hello World!"</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Ignore expressions</h2>
+
+            <p>Use <code>@ignore@</code> to skip parts of the message that vary between runs.
+                You can also use <code>@ignore(n)@</code> to match exactly <em>n</em> characters.</p>
+
+            <div class="listingblock">
+                <div class="title">text-ignore.citrus.it.yaml</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml"><span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">receive:</span>
+      <span class="hljs-attr">endpoint:</span> <span class="hljs-string">myEndpoint</span>
+      <span class="hljs-attr">message:</span>
+        <span class="hljs-attr">type:</span> <span class="hljs-string">PLAINTEXT</span>
+        <span class="hljs-attr">body:</span>
+          <span class="hljs-attr">data:</span> <span class="hljs-string">"Hello World, time is @ignore@!"</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Further reading</h2>
+
+            <ul>
+                <li><a href="/citrus/reference/html/">Reference documentation</a></li>
+                <li><a href="/validators/">All validators</a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<div class="post-content">
+    <p>Are you missing something? Please reach out and get involved!</p>
+</div>
