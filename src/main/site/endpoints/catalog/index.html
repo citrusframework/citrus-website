@@ -41,13 +41,13 @@ permalink: /endpoints/catalog/
             <div class="unit one-third catalog-card" data-name="{{ endpoint.name }}" data-title="{{ endpoint.title }}" data-description="{{ endpoint.description }}">
               <a href="/endpoints/catalog/{{ endpoint.name }}/" class="catalog-card-link">
                 <h3>{{ endpoint.title }}</h3>
-                <p>{{ endpoint.description }}</p>
                 <div class="catalog-card-meta">
                   <span class="endpoint-badge endpoint-badge-module">{{ endpoint.module }}</span>
                   {% if endpoint.propertyCount > 0 %}
                   <span class="endpoint-badge endpoint-badge-props">{{ endpoint.propertyCount }} properties</span>
                   {% endif %}
                 </div>
+                <p>{{ endpoint.description }}</p>
               </a>
             </div>
             {% endfor %}

@@ -73,10 +73,10 @@ function deriveBadges(endpoints) {
   const badges = new Set();
   for (const ep of endpoints) {
     const name = (ep.name || '').toLowerCase();
-    if (name.includes('client')) badges.add('Client');
-    if (name.includes('server')) badges.add('Server');
-    if (name.includes('asynchronous') || name.includes('async')) badges.add('Async');
-    if (name.includes('synchronous') || name.includes('sync')) badges.add('Sync');
+    if (name.includes('client')) badges.add('client');
+    if (name.includes('server')) badges.add('server');
+    if (name.includes('asynchronous') || name.includes('async')) badges.add('async');
+    if (name.includes('synchronous') || name.includes('sync')) badges.add('sync');
   }
   return Array.from(badges);
 }

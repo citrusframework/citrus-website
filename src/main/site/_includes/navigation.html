@@ -14,6 +14,9 @@
   <li class="{% if page.url contains '/endpoints/' %}current{% endif %}">
     <a href="/endpoints/">Endpoints</a>
   </li>
+  <li class="{% if page.url contains '/dsl/' %}current{% endif %}">
+    <a href="/dsl/">DSL</a>
+  </li>
   <li class="{% if page.url contains '/runtimes/' %}current{% endif %}">
     <a href="/runtimes/">Runtimes</a>
   </li>
@@ -24,7 +27,7 @@
     <a href="/samples/">Samples</a>
   </li>
   <li class="{% if page.author %}current{% endif %}">
-    <a href="/news/">News<span class="hide-on-mobiles"> &amp; Blog</span></a>
+    <a href="/news/">Blog</a>
   </li>
   <li class="hide-on-mobiles">
     <a href="{{ site.repository }}" target="_blank"><i class="fa fa-github"></i>&nbsp;&nbsp;GitHub</a>

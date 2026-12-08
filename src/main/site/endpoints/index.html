@@ -24,8 +24,8 @@ permalink: /endpoints/
         <h2>
           {% if group.icon.img %}<img src="{{ group.icon.img }}"/>{% elsif group.icon.fa %}<i class="fa fa-{{ group.icon.fa }}"></i>{% endif %}&nbsp;{{ group.title }}
         </h2>
+        {% if group.badges %}<div class="tile-badges">{% for badge in group.badges %}<span class="endpoint-badge endpoint-badge-{{ badge }}">{{ badge }}</span>{% endfor %}</div>{% endif %}
         <p>{{ group.description }}</p>
-        {% if group.badges %}<div class="tile-badges">{% for badge in group.badges %}<span class="endpoint-badge endpoint-badge-tile">{{ badge }}</span>{% endfor %}</div>{% endif %}
       {% if group.endpoints.size > 0 %}</a>{% endif %}
       {% if group.samples %}<div class="tile-samples">{% for sample in group.samples %}<a class="prominent" href="{{ sample.url }}">&rarr; {{ sample.label }}</a>{% endfor %}</div>{% endif %}
     </div>
