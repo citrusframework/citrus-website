@@ -19,15 +19,15 @@ permalink: /endpoints/
   <div class="grid">
     {% for group in site.data.endpoints_catalog.groups %}
     {% if group.featured %}
-    <div class="unit one-third endpoint-tile">
-      {% if group.endpoints.size > 0 %}<a href="/endpoints/catalog/#{{ group.name }}" class="endpoint-tile-link">{% endif %}
+    <div class="unit one-third tile">
+      {% if group.endpoints.size > 0 %}<a href="/endpoints/catalog/#{{ group.name }}" class="tile-link">{% endif %}
         <h2>
           {% if group.icon.img %}<img src="{{ group.icon.img }}"/>{% elsif group.icon.fa %}<i class="fa fa-{{ group.icon.fa }}"></i>{% endif %}&nbsp;{{ group.title }}
         </h2>
         <p>{{ group.description }}</p>
-        {% if group.badges %}<div class="endpoint-tile-badges">{% for badge in group.badges %}<span class="endpoint-badge endpoint-badge-tile">{{ badge }}</span>{% endfor %}</div>{% endif %}
+        {% if group.badges %}<div class="tile-badges">{% for badge in group.badges %}<span class="endpoint-badge endpoint-badge-tile">{{ badge }}</span>{% endfor %}</div>{% endif %}
       {% if group.endpoints.size > 0 %}</a>{% endif %}
-      {% if group.samples %}<div class="endpoint-tile-samples">{% for sample in group.samples %}<a class="prominent" href="{{ sample.url }}">&rarr; {{ sample.label }}</a>{% endfor %}</div>{% endif %}
+      {% if group.samples %}<div class="tile-samples">{% for sample in group.samples %}<a class="prominent" href="{{ sample.url }}">&rarr; {{ sample.label }}</a>{% endfor %}</div>{% endif %}
     </div>
     {% endif %}
     {% endfor %}

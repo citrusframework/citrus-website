@@ -1,0 +1,177 @@
+---
+layout: page
+title: Groovy DSL
+permalink: /dsl/groovy/
+---
+
+<section class="intro">
+    <div class="post-content">
+        <p>Write Citrus tests in Groovy with less boilerplate code and Groovy syntactical sugar.
+            The Groovy DSL supports both a standard <code>actions</code> block and a Gherkin-style
+            <code>given</code>/<code>when</code>/<code>then</code> structure.
+            Module: <code>citrus-groovy</code>.</p>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Hello World</h2>
+
+            <div class="listingblock">
+                <div class="title">helloWorld.groovy</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-groovy hljs" data-lang="groovy"><span class="hljs-keyword">name</span> <span class="hljs-string">"HelloWorldTest"</span>
+
+<span class="hljs-keyword">variables</span> {
+   user=<span class="hljs-string">"Citrus"</span>
+}
+
+<span class="hljs-keyword">actions</span> {
+    $(echo().message(<span class="hljs-string">'Hello from ${user}!'</span>))
+}</code></pre>
+                </div>
+            </div>
+
+            <h2>Send and receive via a direct endpoint</h2>
+
+            <div class="listingblock">
+                <div class="title">SendReceiveTest.groovy</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-groovy hljs" data-lang="groovy"><span class="hljs-keyword">name</span> <span class="hljs-string">"SendReceiveTest"</span>
+<span class="hljs-keyword">author</span> <span class="hljs-string">"Citrus"</span>
+<span class="hljs-keyword">status</span> <span class="hljs-string">"FINAL"</span>
+<span class="hljs-keyword">description</span> <span class="hljs-string">"Send and receive with the Groovy DSL"</span>
+
+<span class="hljs-keyword">configuration</span> {
+    <span class="hljs-keyword">queues</span> {
+        queue(<span class="hljs-string">'say-hello'</span>)
+    }
+
+    <span class="hljs-keyword">endpoints</span> {
+        direct(<span class="hljs-string">'hello'</span>) {
+            asynchronous()
+                .queue(<span class="hljs-string">'say-hello'</span>)
+        }
+    }
+}
+
+<span class="hljs-keyword">actions</span> {
+    $(send()
+        .endpoint(hello)
+        .message()
+        .body(<span class="hljs-string">"Hello from Citrus!"</span>)
+        .header(<span class="hljs-string">"operation"</span>, <span class="hljs-string">"sayHello"</span>)
+    )
+
+    $(receive()
+        .endpoint(hello)
+        .message()
+        .body(<span class="hljs-string">"Hello from Citrus!"</span>)
+        .header(<span class="hljs-string">"operation"</span>, <span class="hljs-string">"sayHello"</span>)
+    )
+}</code></pre>
+                </div>
+            </div>
+
+            <h2>Gherkin-style: Given-When-Then</h2>
+
+            <p>Groovy tests can define endpoints, queues, and variables inline and use a
+                <code>given</code>/<code>when</code>/<code>then</code> structure:</p>
+
+            <div class="listingblock">
+                <div class="title">sample.citrus.it.groovy</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-groovy hljs" data-lang="groovy"><span class="hljs-keyword">variables</span> {
+    greeting = <span class="hljs-string">"Hello Citrus!"</span>
+}
+
+<span class="hljs-keyword">given</span> {
+    $(echo(<span class="hljs-string">"Starting test"</span>))
+}
+
+<span class="hljs-keyword">when</span> {
+    $(send().endpoint(hello)
+            .message()
+            .body(<span class="hljs-string">'${greeting}'</span>)
+    )
+}
+
+<span class="hljs-keyword">then</span> {
+    $(receive().endpoint(hello)
+            .message()
+            .body(<span class="hljs-string">"Hello Citrus!"</span>)
+    )
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Running with JBang</h2>
+
+            <div class="right">
+                <a href="/samples/jbang/">
+                    <img src="/img/icons/jbang.png" style="width: 1em;height: 1em;" alt="">&nbsp;JBang support
+                </a>
+            </div>
+
+            <p>The easiest way to run a Citrus test is to use the Citrus JBang CLI tooling.
+                This requires no project setup and no dependency management because everything is handled by JBang out of the box.</p>
+
+            <div class="listingblock">
+                <div class="title">Run with JBang</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-shell hljs" data-lang="shell">jbang citrus@citrusframework/citrus run hello-world.citrus.it.groovy</code></pre>
+                </div>
+            </div>
+
+            <p><strong>TIP:</strong> You can install Citrus as a JBang app on your machine. This makes using the Citrus CLI even more comfortable because you can just call <code>citrus run</code> for instance.</p>
+
+            <div class="listingblock">
+                <div class="title">Install Citrus JBang app</div>
+                <div class="content">
+                <pre class="highlightjs highlight"><code class="language-shell hljs" data-lang="shell">jbang trust add https://github.com/citrusframework/citrus/
+jbang app install citrus@citrusframework/citrus</code></pre>
+                </div>
+            </div>
+
+            <p><strong>TIP:</strong> The <code>init</code>> command creates a sample test in the chosen language for you.</p>
+
+            <div class="listingblock">
+                <div class="title">Init and run test</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-shell hljs" data-lang="shell">citrus init hello-world.citrus.it.groovy</code></pre>
+                </div>
+            </div>
+            <br/>
+            <div class="listingblock">
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-shell hljs" data-lang="shell">citrus run hello-world.citrus.it.groovy</code></pre>
+                </div>
+            </div>
+
+            <p>The Citrus JBang support is fantastic to do fast prototyping.
+                You just focus on writing the Citrus test code with fast and easy test execution via JBang.
+                Once you are happy with the test you may want to move on to use one of the supported runtimes in Citrus
+                in order to integrate the test into your project build lifecycle (e.g. via Maven and JUnit).</p>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Further reading</h2>
+
+            <ul>
+                <li><a href="/citrus/reference/html/">Reference documentation</a></li>
+                <li><a href="/endpoints/catalog/">Endpoint catalog</a></li>
+                <li><a href="/dsl/">All supported DSLs</a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<div class="post-content">
+    <p>Are you missing something? Please reach out and get involved!</p>
+</div>
