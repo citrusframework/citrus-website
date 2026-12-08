@@ -9,7 +9,7 @@ const { parse } = require('node-html-parser');
  *
  * Pages without an <article> (home page, section landing pages) are skipped.
  */
-function convertPage(htmlContent, turndownService) {
+function convertPage(htmlContent, turndownService, pagePath) {
   const root = parse(htmlContent);
 
   const article = root.querySelector('article');
@@ -26,8 +26,19 @@ function convertPage(htmlContent, turndownService) {
 
   let markdown = turndownService.turndown(article.innerHTML);
 
+  const site = 'https://citrusframework.org';
+
+  markdown = markdown.replace(/\[([^\]]+)\]\(([^)\s]*?)\.html(#[^)]*)?\)/g, (match, text, href, fragment = '') => {
+    try {
+      const resolved = new URL(href + '.html', site + pagePath);
+      if (resolved.origin !== site) return match;
+      return `[${text}](${resolved.href.replace(/\.html$/, '.md')}${fragment})`;
+    } catch {
+      return match;
+    }
+  });
+
   markdown = markdown.replace(/(https:\/\/citrusframework\.org\/[^)\s]*?)\.html/g, '$1.md');
-  markdown = markdown.replace(/\[([^\]]+)\]\(([^)]+?)\.html\)/g, '[$1]($2.md)');
 
   return { markdown };
 }
@@ -71,7 +82,7 @@ function rewriteDirectoryLinks(markdown, pagePath, hasMirror) {
     if (resolved.origin !== site || !hasMirror(`${resolved.pathname}index.md`)) {
       return match;
     }
-    return `](${target}index.md${fragment})`;
+    return `](${resolved.origin}${resolved.pathname}index.md${fragment})`;
   });
 }
 

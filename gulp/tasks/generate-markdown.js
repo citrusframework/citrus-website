@@ -26,7 +26,8 @@ async function generateMarkdown() {
   for (const htmlFile of htmlFiles) {
     try {
       const htmlContent = fs.readFileSync(htmlFile, 'utf8');
-      const { markdown } = convertPage(htmlContent, turndownService);
+      const pagePath = htmlFile.replace(SITE_DIR, '');
+      const { markdown } = convertPage(htmlContent, turndownService, pagePath);
 
       if (markdown === null) {
         continue;
@@ -47,7 +48,7 @@ async function generateMarkdown() {
   console.log(`\nSuccessfully generated ${processedCount} Markdown files`);
 
   const mirrors = new Set(processedPages);
-  for (const urlPath of processedPages.filter(p => p.endsWith('/index.md'))) {
+  for (const urlPath of processedPages) {
     const mdFile = `${SITE_DIR}${urlPath}`;
     const markdown = fs.readFileSync(mdFile, 'utf8');
     const rewritten = rewriteDirectoryLinks(markdown, urlPath, p => mirrors.has(p));
