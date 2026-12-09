@@ -12,19 +12,24 @@ const { parse } = require('node-html-parser');
 function convertPage(htmlContent, turndownService, pagePath) {
   const root = parse(htmlContent);
 
-  const article = root.querySelector('article');
-  if (!article) {
+  const articles = root.querySelectorAll('article');
+  if (articles.length === 0) {
     return { markdown: null };
   }
 
-  trimBlogPost(article);
+  const parts = [];
+  for (const article of articles) {
+    trimBlogPost(article);
 
-  const elementsToRemove = article.querySelectorAll(
-    'nav, header, footer, .improve, .post-category, a.permalink'
-  );
-  elementsToRemove.forEach(el => el.remove());
+    const elementsToRemove = article.querySelectorAll(
+      'nav, header, footer, .improve, .post-category, a.permalink'
+    );
+    elementsToRemove.forEach(el => el.remove());
 
-  let markdown = turndownService.turndown(article.innerHTML);
+    parts.push(turndownService.turndown(article.innerHTML));
+  }
+
+  let markdown = parts.join('\n\n---\n\n');
 
   const site = 'https://citrusframework.org';
 

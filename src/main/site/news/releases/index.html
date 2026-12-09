@@ -6,6 +6,10 @@ author: all
 ---
 
 {% assign active_release_posts = site.categories.release | where_exp: "post", "post.archived != true" %}
-{% for post in active_release_posts %}
+{% for post in active_release_posts limit:10 %}
   {% include news_item.html %}
 {% endfor %}
+
+{% if active_release_posts.size > 10 %}
+<p class="post-content">Showing the 10 most recent releases. Browse older releases in the sidebar or visit individual release pages.</p>
+{% endif %}

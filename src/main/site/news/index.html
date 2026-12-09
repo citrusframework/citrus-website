@@ -6,6 +6,10 @@ author: all
 ---
 
 {% assign active_blog_posts = site.categories.blog | where_exp: "post", "post.archived != true" %}
-{% for post in active_blog_posts %}
+{% for post in active_blog_posts limit:10 %}
   {% include news_item.html %}
 {% endfor %}
+
+{% if active_blog_posts.size > 10 %}
+<p class="post-content">Showing the 10 most recent posts. Browse older posts in the sidebar or visit individual post pages.</p>
+{% endif %}

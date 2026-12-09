@@ -13,11 +13,7 @@ async function generateMarkdown() {
 
   const glob = require('glob');
 
-  const htmlFiles = glob.sync(`${SITE_DIR}/**/*.html`, {
-    ignore: [
-      `${SITE_DIR}/index.html`,
-    ]
-  });
+  const htmlFiles = glob.sync(`${SITE_DIR}/**/*.html`);
 
   let processedCount = 0;
 
@@ -58,6 +54,9 @@ async function generateMarkdown() {
   }
 
   generateLlmsTxt(processedPages);
+
+  fs.copyFileSync(`${SITE_DIR}/llms.txt`, `${SITE_DIR}/index.md`);
+  console.log('Copied llms.txt as /index.md (homepage Markdown)');
 
   await generateToonSitemaps();
 
